@@ -18,4 +18,5 @@ function getHumanChoice(){
     return human_choice
 }
 
-console.log(getHumanChoice())
+let comp_score = 0
+let user_score = 0
