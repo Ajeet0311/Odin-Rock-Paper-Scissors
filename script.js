@@ -40,10 +40,33 @@ function playRound(human_choice, compChoice){
     }
 }
 
-const compChoice = getCompChoice();
-const humanChoice = getHumanChoice();
+function playGame(){
 
-console.log("Computer choice : " + compChoice)
-console.log("Human Choice : " + humanChoice)
+    let i = 5
 
-playRound(humanChoice,compChoice)
+    while (i-- > 0){
+
+        const compChoice = getCompChoice();
+        const humanChoice = getHumanChoice();
+
+        console.log("Your Choice : " + humanChoice)
+        console.log("Computer choice : " + compChoice)
+
+        playRound(humanChoice,compChoice)
+    }
+
+    console.log("Your Score : " + user_score)
+    console.log("Computer Score : " + comp_score)
+
+    if (comp_score < user_score){
+        console.log("You Win the game!")
+    }
+    else if (comp_score > user_score){
+        console.log ("You Lose the game! ")
+    }
+    else{
+        console.log("It's a tie!")
+    }
+}
+
+playGame()
