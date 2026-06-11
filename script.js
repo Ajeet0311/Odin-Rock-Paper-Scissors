@@ -1,4 +1,5 @@
-function getCompChoice(){
+//Use Math.random to get random choices as computer choices
+function getCompChoice(){  
     const comp_choice = Math.floor(Math.random()*3)
 
     if (comp_choice === 0){
@@ -12,15 +13,18 @@ function getCompChoice(){
     }
 }
 
+// Use prompt method to get human choice
 function getHumanChoice(){
     const human_choice = prompt("Choose : rock, paper or scissors")
 
     return human_choice
 }
 
+// Declare global score variables
 let comp_score = 0
 let user_score = 0
 
+// A single Round logic to identify the winner and loser
 function playRound(human_choice, compChoice){
 
     let humanChoice = human_choice.toLowerCase()
@@ -40,6 +44,7 @@ function playRound(human_choice, compChoice){
     }
 }
 
+// function to run the rounds for 5 times, each time with unique choices
 function playGame(){
 
     let i = 5
