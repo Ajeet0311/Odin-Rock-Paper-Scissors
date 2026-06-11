@@ -12,4 +12,10 @@ function getCompChoice(){
     }
 }
 
-console.log(getCompChoice())
+function getHumanChoice(){
+    const human_choice = prompt("Choose : rock, paper or scissors")
+
+    return human_choice
+}
+
+console.log(getHumanChoice())
