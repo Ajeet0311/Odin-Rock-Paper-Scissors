@@ -1,77 +1,65 @@
 //Use Math.random to get random choices as computer choices
 function getCompChoice(){  
-    const comp_choice = Math.floor(Math.random()*3)
+    const comp_choice = Math.floor(Math.random()*3);
 
     if (comp_choice === 0){
-        return "rock"
+        return "rock";
     }
     else if (comp_choice === 1){
-        return "paper"
+        return "paper";
     }
     else{
-        return "scissors"
+        return "scissors";
     }
-}
-
-// Use prompt method to get human choice
-function getHumanChoice(){
-    const human_choice = prompt("Choose : rock, paper or scissors")
-
-    return human_choice
 }
 
 // Declare global score variables
-let comp_score = 0
-let user_score = 0
+let comp_score = 0;
+let user_score = 0;
 
 // A single Round logic to identify the winner and loser
-function playRound(human_choice, compChoice){
+function playRound(humanChoice, compChoice){
 
-    let humanChoice = human_choice.toLowerCase()
+    game.textContent = ""; // empty the previous declaration
 
     if (humanChoice === compChoice){
-        console.log("It's a tie")
+        result.textContent = `\nIt's a tie!
+        User Score : ${user_score}
+        Computer Score : ${comp_score}`;
     }
     else if ((humanChoice === "rock" && compChoice === "scissors") 
             || (humanChoice === "paper" && compChoice === "rock")
             || humanChoice === "scissors" && compChoice === "paper"){
-                console.log("You Win! " + humanChoice + " beats " + compChoice)
-                user_score++
+                result.textContent = `\nYou Win! ${humanChoice} beats ${compChoice}
+                User Score : ${++user_score}
+                Computer Score : ${comp_score}`;
     }
     else{
-        console.log("You Lose! " + compChoice + " beats " + humanChoice)
-        comp_score++
+        result.textContent = `\nYou Lose! ${compChoice} beats ${humanChoice}
+        User Score : ${user_score}
+        Computer Score : ${++comp_score}`;
+    }
+
+    // Announce winner and reset scores
+    if (user_score == 5 || comp_score == 5){
+
+        if (user_score == 5){
+            game.textContent = "\nYou Win the game!";
+        }
+        else{
+            game.textContent = "\nYou Lose the game!";
+        }
+        user_score = 0;
+        comp_score = 0;
     }
 }
 
-// function to run the rounds for 5 times, each time with unique choices
-function playGame(){
-
-    let i = 5
-
-    while (i-- > 0){
-
-        const compChoice = getCompChoice();
-        const humanChoice = getHumanChoice();
-
-        console.log("Your Choice : " + humanChoice)
-        console.log("Computer choice : " + compChoice)
-
-        playRound(humanChoice,compChoice)
-    }
-
-    console.log("Your Score : " + user_score)
-    console.log("Computer Score : " + comp_score)
-
-    if (comp_score < user_score){
-        console.log("You Win the game!")
-    }
-    else if (comp_score > user_score){
-        console.log ("You Lose the game! ")
-    }
-    else{
-        console.log("It's a tie!")
-    }
-}
-
-playGame()
+// Get user input based on button clicked
+const buttons = document.querySelectorAll('.btn')
+    
+//here parenthesis is not required for button since arrow function only have one argument but for event it's two hence parenthesis are mandatory
+buttons.forEach(button => {                                     
+    button.addEventListener('click',(event) => {
+        playRound(event.target.value,getCompChoice());
+    });
+});
